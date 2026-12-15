@@ -1,0 +1,21 @@
+{
+  "panels": {
+    "homeostatic":["P2ry12","Tmem119","Cx3cr1","Sall1"],
+    "DAM":["Apoe","Trem2","Tyrobp","Gpnmb","Lpl","Cst7","Cd68"],
+    "complement":["C1qa","C1qb","C1qc"],
+    "followup":["Dusp1","Lgals1"],
+    "response":["Ier3","Ccl2"],
+    "stress":["Fos","Jun","Atf3","Hspa1a","Egr1","Junb"],
+    "cycle":["Mki67","Top2a","Cdk1","Stmn1","Birc5","Tubb5"],
+    "BAM":["Mrc1","Lyve1","Pf4","Ms4a7"],
+    "myeloid":["Csf1r","Aif1","Hexb","Ctss","Fcrls","Laptm5","Spi1","Itgam"],
+    "resident":["Fcrls","Siglech","Gpr34","Olfml3","P2ry13","Slc2a5"],
+    "other":["Cldn5","Pecam1","Aqp4","Mbp","Plp1","Snap25","Syt1","Pdgfra"]
+  },
+  "min_genes":300, "min_umi":1000, "max_mt_pct":15, "myeloid_min":4, "resident_min":2, "bam_min":2,
+  "reference":{"pc":30,"k":15,"res":1.0,"hvg":2000,"scale":false},
+  "grid":{"pc":[20,30,50],"k":[5,15,20],"res":[0.5,1.0,1.5],"scale":[false,true]},
+  "seeds":[0,1,2,3,4,5,6,7,8,9],
+  "subsample":0.8, "depth":1000,
+  "thresholds":{"min_cells":30,"median_jaccard":0.6,"min_fold":1.5,"up_fraction":0.8}
+}
