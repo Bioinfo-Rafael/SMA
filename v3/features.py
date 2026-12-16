@@ -82,14 +82,15 @@ def log_expression(x, totals):
     return sc.pp.log1p(scaled, copy=False)
 
 
-def select_hvg(a, tag, n=N_HVG):
+def select_hvg(a, tag, n=N_HVG, *, logged=False):
     keep = (
         ~a.var_names.str.startswith(("MT-", "RPS", "RPL", "HBA-", "HBB-"))
         & ~a.var_names.isin(EXCLUDE)
         & (a.X.getnnz(axis=0) >= 5)
     )
     y = a[:, keep].copy()
-    y.X = log_expression(y.X, y.obs.total_counts)
+    if not logged:
+        y.X = log_expression(y.X, y.obs.total_counts)
     y.obs["gse"] = y.obs.gse.astype("category").cat.remove_unused_categories()
     sc.pp.highly_variable_genes(y, flavor="seurat", batch_key="gse", n_top_genes=n)
     rank = y.var.sort_values(
