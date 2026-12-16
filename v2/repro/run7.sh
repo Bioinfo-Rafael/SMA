@@ -10,6 +10,7 @@ summarize_seven() {
   python v2/repro/review7.py
   python v2/repro/verify7.py
   python v2/repro/plot7.py
+  python v2/repro/composition7.py
 }
 case "${1:-tables}" in
   tables) summarize_seven; exit ;;
