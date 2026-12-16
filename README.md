@@ -8,7 +8,7 @@
 
 初回18・41を除いた4,087細胞で、PCA 11とscVI 3は176細胞と上位15遺伝子中14個を共有した。共通の145細胞でミクログリア・骨髄系のマーカーと細胞分裂関連の遺伝子を同時に検出した。SMA由来が98.0%のscVI 1には総UMI数とXist検出率の偏りがあった。
 
-[第8号の結果と文献](reports/20261215/08_microglia_markers.md) ｜ [ドットプロット一覧](reports/20261215/08_microglia_markers.md#dots) ｜ [PCAとscVIの照合図](v2/repro/tables/eight/figures/pairs.png) ｜ [全25クラスタの上位15遺伝子](reports/20261215/08_microglia_markers.md#allgenes)
+[第8号の結果と文献](reports/20261215/08_microglia_markers.md) ｜ [全クラスタのDAM・恒常性13遺伝子とALS比較](reports/20261215/08_microglia_markers.md#dam13) ｜ [ドットプロット一覧](reports/20261215/08_microglia_markers.md#dots) ｜ [PCAとscVIの照合図](v2/repro/tables/eight/figures/pairs.png) ｜ [全25クラスタの上位15遺伝子](reports/20261215/08_microglia_markers.md#allgenes)
 
 ### 2026年12月16日　初回18・41の除外と再現性の検証（第7号、12月15日の続報）
 
