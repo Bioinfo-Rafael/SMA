@@ -1,0 +1,216 @@
+{
+  "paper": {
+    "MG-0": [
+      "Cx3cr1",
+      "Trem2",
+      "P2ry12"
+    ],
+    "MG-2": [
+      "Birc5",
+      "Cdca8",
+      "Stmn1"
+    ],
+    "MG-4": [
+      "Pf4",
+      "F13a1",
+      "Lyve1"
+    ],
+    "MG-5": [
+      "S100a11",
+      "S100a6"
+    ]
+  },
+  "selection": {
+    "Microglia": [
+      "P2ry12",
+      "Tmem119",
+      "Cx3cr1",
+      "Hexb",
+      "Aif1",
+      "Sall1",
+      "Csf1r"
+    ],
+    "Identity": [
+      "Hexb",
+      "Fcrls",
+      "Olfml3",
+      "Gpr34",
+      "P2ry13",
+      "Siglech",
+      "Slc2a5",
+      "Csf1r"
+    ],
+    "Macrophage": [
+      "Lyz2",
+      "Cd68",
+      "Adgre1",
+      "Itgam",
+      "C1qa",
+      "C1qb",
+      "C1qc",
+      "Apoe"
+    ],
+    "Peripheral": [
+      "Ccr2",
+      "Ly6c2",
+      "Lyz2",
+      "S100a8",
+      "S100a9",
+      "Ms4a7",
+      "Fcgr1",
+      "Mrc1",
+      "Lyve1",
+      "Pf4",
+      "Cd163"
+    ]
+  },
+  "state": {
+    "homeostatic": [
+      "P2ry12",
+      "Tmem119",
+      "Cx3cr1",
+      "Sall1"
+    ],
+    "DAM": [
+      "Apoe",
+      "Trem2",
+      "Tyrobp",
+      "Gpnmb",
+      "Lpl",
+      "Cst7",
+      "Cd68"
+    ],
+    "complement": [
+      "C1qa",
+      "C1qb",
+      "C1qc"
+    ],
+    "followup": [
+      "Dusp1",
+      "Lgals1"
+    ]
+  },
+  "other": {
+    "Neuron": [
+      "Rbfox3",
+      "Snap25",
+      "Syt1"
+    ],
+    "Astrocyte": [
+      "Aqp4",
+      "Slc1a3",
+      "Gfap"
+    ],
+    "Oligodendrocyte": [
+      "Mbp",
+      "Plp1",
+      "Mog",
+      "Mag"
+    ],
+    "OPC": [
+      "Pdgfra",
+      "Cspg4",
+      "Vcan"
+    ],
+    "Endothelial": [
+      "Cldn5",
+      "Pecam1",
+      "Kdr"
+    ],
+    "Pericyte": [
+      "Pdgfrb",
+      "Rgs5",
+      "Kcnj8"
+    ],
+    "Fibroblast": [
+      "Dcn",
+      "Col1a1",
+      "Lum"
+    ],
+    "Schwann": [
+      "Mpz",
+      "Pmp22",
+      "Prx"
+    ],
+    "Ependymal": [
+      "Foxj1",
+      "Pifo",
+      "Dnah5"
+    ],
+    "Monocyte": [
+      "Ccr2",
+      "Ly6c2",
+      "Lyz2"
+    ],
+    "BAM": [
+      "Mrc1",
+      "Lyve1",
+      "Pf4",
+      "Cd163"
+    ],
+    "T and NK": [
+      "Cd3d",
+      "Trac",
+      "Nkg7"
+    ],
+    "B cell": [
+      "Ms4a1",
+      "Cd79a",
+      "Cd79b"
+    ],
+    "Neutrophil": [
+      "S100a8",
+      "S100a9",
+      "Retnlg"
+    ],
+    "Erythroid": [
+      "Hba-a1",
+      "Hbb-bs",
+      "Alas2"
+    ],
+    "Platelet": [
+      "Gp9",
+      "Gp5",
+      "Itga2b"
+    ]
+  },
+  "checks": {
+    "Resident": [
+      "P2ry12",
+      "Tmem119",
+      "Fcrls",
+      "Siglech",
+      "Gpr34",
+      "Olfml3"
+    ],
+    "Myeloid": [
+      "Csf1r",
+      "Aif1",
+      "Hexb",
+      "C1qa",
+      "C1qb",
+      "C1qc"
+    ],
+    "Cycle": [
+      "Mki67",
+      "Top2a",
+      "Cdk1",
+      "Stmn1",
+      "Birc5",
+      "Tubb5"
+    ],
+    "G2M": [
+      "Mki67",
+      "Top2a",
+      "Cdk1",
+      "Birc5"
+    ],
+    "Immediate": [
+      "Fos",
+      "Jun",
+      "Egr1",
+      "Atf3",
+      "Dusp1"
+    ]
+  }
+}
