@@ -4,7 +4,6 @@ import harmonypy as hm
 import numpy as np
 import pandas as pd
 import scanpy as sc
-
 from audit_inputs import require
 from features import select_hvg, shared_counts
 from settings import DIMS, RUN, SCOPES, SEED, STUDIES, TPM, save
@@ -39,13 +38,13 @@ def prepare_embed(obs, studies, tag, *, counts=False, n=2000):
     save(
         pd.DataFrame(
             [
-                dict(
-                    cells=len(obs),
-                    genes=x.n_vars,
-                    hvg=y.n_vars,
-                    zero_hvg=(y.X.getnnz(axis=1) == 0).sum(),
-                    studies=len(studies),
-                )
+                {
+                    "cells": len(obs),
+                    "genes": x.n_vars,
+                    "hvg": y.n_vars,
+                    "zero_hvg": (y.X.getnnz(axis=1) == 0).sum(),
+                    "studies": len(studies),
+                }
             ]
         ),
         "shape_" + tag,

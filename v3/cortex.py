@@ -6,9 +6,8 @@ from pathlib import Path
 import anndata as ad
 import numpy as np
 import pandas as pd
-from scipy import sparse
-
 from audit_inputs import read_axes, require
+from scipy import sparse
 
 
 def convert(data: Path, out: Path):

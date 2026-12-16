@@ -2,14 +2,13 @@
 
 import sys
 
-import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
-
-from features import shared_counts, log_expression
-from settings import FIRST, FIG, LINEAGES, PLOT_PANELS, RUN, SCOPES, TABLE, save
+from features import log_expression, shared_counts
+from settings import FIG, FIRST, LINEAGES, PLOT_PANELS, RUN, SCOPES, TABLE, save
 from states import TAGS
 
 plt.rcParams.update(

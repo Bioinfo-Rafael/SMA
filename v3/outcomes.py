@@ -1,9 +1,9 @@
 """Summarize candidate-cluster composition, biological controls, and overlap of marker lists."""
 
 from itertools import combinations
+
 import numpy as np
 import pandas as pd
-
 from audit_inputs import require
 from settings import HERE, RUN, SCOPES, SMA, TABLE, TPM, save
 from states import TAGS, flags
@@ -36,14 +36,14 @@ def cluster_summary():
                 )
             )
         entries.append(
-            dict(
-                analysis=tag,
-                cells=stat.n.sum(),
-                clusters=len(stat),
-                median_ARI=trials.groupby("run").ari.first().median(),
-                stable=(stat.J60 >= 36).sum(),
-                priority=stat.priority.sum(),
-            )
+            {
+                "analysis": tag,
+                "cells": stat.n.sum(),
+                "clusters": len(stat),
+                "median_ARI": trials.groupby("run").ari.first().median(),
+                "stable": (stat.J60 >= 36).sum(),
+                "priority": stat.priority.sum(),
+            }
         )
         for cl in stat.index[stat.priority]:
             key = f"{tag}_{cl}"
@@ -139,15 +139,15 @@ def compare_states(priority):
             available = x[hit].notna().sum()
             rows.append(
                 pd.DataFrame(
-                    dict(
-                        study=study,
-                        state=scope,
-                        n=hit.sum(),
-                        den=available,
-                        detected=x[hit].gt(0).sum(),
-                        mean_log=log[hit].mean(),
-                        fraction=x[hit].gt(0).sum() / available.replace(0, np.nan),
-                    )
+                    {
+                        "study": study,
+                        "state": scope,
+                        "n": hit.sum(),
+                        "den": available,
+                        "detected": x[hit].gt(0).sum(),
+                        "mean_log": log[hit].mean(),
+                        "fraction": x[hit].gt(0).sum() / available.replace(0, np.nan),
+                    }
                 )
             )
     save(pd.concat(rows).rename_axis("gene").reset_index(), "state_markers", False)

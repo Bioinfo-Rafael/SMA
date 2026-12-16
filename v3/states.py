@@ -1,11 +1,11 @@
 """Post-selection analyses only. Reproduce report 9 rules and trace prior IDs."""
 
-import numpy as np
-import pandas as pd
 from itertools import combinations
 
+import numpy as np
+import pandas as pd
 from audit_inputs import require
-from settings import RUN, HERE, SCOPES, TPM, PANELS, save
+from settings import HERE, PANELS, RUN, SCOPES, TPM, save
 from stability import match
 
 TAGS = [
@@ -31,19 +31,19 @@ def flags(x):
     late = hits("Lpl Cst7 Gpnmb Itgax") > 0
     triple = hits(tri) == 3
     return pd.DataFrame(
-        dict(
-            resident=resident & myeloid,
-            cycling=cycle,
-            home=home,
-            stress=stress,
-            late=late,
-            triple=triple,
-            high=x[tri.split()].ge(2).all(axis=1),
-            triple_home=triple & home,
-            triple_lowDAM=triple & home & ~late,
-            triple_stress=triple & stress,
-            xist=x.XIST.gt(0).where(x.XIST.notna()).astype(float),
-        )
+        {
+            "resident": resident & myeloid,
+            "cycling": cycle,
+            "home": home,
+            "stress": stress,
+            "late": late,
+            "triple": triple,
+            "high": x[tri.split()].ge(2).all(axis=1),
+            "triple_home": triple & home,
+            "triple_lowDAM": triple & home & ~late,
+            "triple_stress": triple & stress,
+            "xist": x.XIST.gt(0).where(x.XIST.notna()).astype(float),
+        }
     )
 
 
@@ -143,13 +143,13 @@ def trace(first, labels, state):
         kept = ids.intersection(qc)
         picked = ids.intersection(selection)
         records.append(
-            dict(
-                reference=key,
-                start=len(ids),
-                qc=len(kept),
-                stage1=len(picked),
-                core=int(first.loc[picked, "core"].sum()),
-            )
+            {
+                "reference": key,
+                "start": len(ids),
+                "qc": len(kept),
+                "stage1": len(picked),
+                "core": int(first.loc[picked, "core"].sum()),
+            }
         )
         membership[key] = ids
     save(pd.DataFrame(records), "history", False)

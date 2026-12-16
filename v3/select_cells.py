@@ -4,11 +4,10 @@ import sys
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import adjusted_rand_score
-
 from audit_inputs import require
-from graph import neighbors, weights, igraph_from_weights, leiden, save_graph
+from graph import igraph_from_weights, leiden, neighbors, save_graph, weights
 from settings import FIRST, LINEAGES, PLOT_PANELS, RUN, save
+from sklearn.metrics import adjusted_rand_score
 
 Z = ["Z_" + name for name in FIRST]
 
@@ -108,17 +107,17 @@ def run(method, repeat):
         base = pd.read_pickle(RUN / "first.pkl")
         same = (base.selected & keep).sum()
         tables.append(
-            dict(
-                method=method,
-                res=res,
-                seed=seed,
-                n_clusters=len(scores),
-                n_selected=scores.selected.sum(),
-                cells=keep.sum(),
-                overlap=same,
-                jaccard=same / (base.selected | keep).sum(),
-                ari=adjusted_rand_score(base.cluster, lab),
-            )
+            {
+                "method": method,
+                "res": res,
+                "seed": seed,
+                "n_clusters": len(scores),
+                "n_selected": scores.selected.sum(),
+                "cells": keep.sum(),
+                "overlap": same,
+                "jaccard": same / (base.selected | keep).sum(),
+                "ari": adjusted_rand_score(base.cluster, lab),
+            }
         )
         print(tables[-1])
     save(pd.DataFrame(tables), "check_" + tag + ("_repeat" if repeat else ""), False)

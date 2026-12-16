@@ -7,11 +7,10 @@ marker scores on full per-GSE axes because 04d drops 21 of the requested genes.
 import anndata as ad
 import pandas as pd
 import scanpy as sc
-
 from audit_inputs import require
 from embed import harmony
 from features import normalize, select_hvg
-from graph import neighbors, weights, igraph_from_weights, leiden
+from graph import igraph_from_weights, leiden, neighbors, weights
 from prepare import standardize_genes
 from select_cells import selection
 from settings import CORTEX, DATA, FIRST, PANELS, RUN, STUDIES, save

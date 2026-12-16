@@ -77,7 +77,11 @@ class CortexInput(unittest.TestCase):
             pd.DataFrame({"id": ["AA-1M_CTRL"], "x": [1]}).to_csv(
                 directory / "GSE206330_processed_SoupX_corrected_metadata.csv.gz", index=False
             )
-            for header, value in [("AA.1M_CTRL", "0.5"), ("BB.1M_CTRL", "1"), ("AA.1M_CTRL", "-1")]:
+            for header, value in [
+                ("AA.1M_CTRL", "0.5"),
+                ("BB.1M_CTRL", "1"),
+                ("AA.1M_CTRL", "-1"),
+            ]:
                 with gzip.open(directory / "GSE206330_preprocessed_data.txt.gz", "wt") as stream:
                     stream.write(f'"{header}"\n"gene" {value}\n')
                 with self.assertRaises(ValueError):

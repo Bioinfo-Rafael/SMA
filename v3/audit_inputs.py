@@ -116,7 +116,9 @@ def marker_coverage(before, after, common):
                 else:
                     status[gse] = "absent"
             rows.append(
-                dict(stage=panel.stage, panel=panel.panel, gene=gene, inner=key in common, **status)
+                dict(
+                    stage=panel.stage, panel=panel.panel, gene=gene, inner=key in common, **status
+                )
             )
     return pd.DataFrame(rows)
 

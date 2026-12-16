@@ -1,13 +1,13 @@
 """One change at a time in the nine-study count cohort. No fitting on old labels."""
 
 import sys
+
 import numpy as np
 import pandas as pd
 import scanpy as sc
-
 from embed import harmony
 from features import log_expression, select_hvg, shared_counts
-from graph import neighbors, weights, igraph_from_weights, leiden
+from graph import igraph_from_weights, leiden, neighbors, weights
 from settings import RUN, SCOPES, SPINAL, save
 from stability import match, proportions
 

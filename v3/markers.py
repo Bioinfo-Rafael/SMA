@@ -1,12 +1,12 @@
 """Cluster vs all remaining candidates. Use uncorrected log expression, never latent values."""
 
 import sys
-import pandas as pd
-import numpy as np
-import scanpy as sc
 
+import numpy as np
+import pandas as pd
+import scanpy as sc
 from audit_inputs import require
-from features import shared_counts, log_expression
+from features import log_expression, shared_counts
 from settings import RUN, SCOPES, SMA, save
 
 

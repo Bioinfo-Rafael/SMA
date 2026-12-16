@@ -6,9 +6,20 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 import scanpy as sc
-
 from audit_inputs import read_axes, require, sample_lookup
-from settings import CORTEX, DATA, DESIGN, FULL, HERE, NUCLEI, RUN, SMA, STUDIES, TPM, save
+from settings import (
+    CORTEX,
+    DATA,
+    DESIGN,
+    FULL,
+    HERE,
+    NUCLEI,
+    RUN,
+    SMA,
+    STUDIES,
+    TPM,
+    save,
+)
 
 
 def recover_samples():
@@ -46,16 +57,16 @@ def standardize_genes(a, gse):
     )
     require(name.is_unique, gse)
     a.var = pd.DataFrame(
-        dict(original=original.values, ensembl=ensembl.values, ambiguous=collision.values),
+        {"original": original.values, "ensembl": ensembl.values, "ambiguous": collision.values},
         index=pd.Index(name.values),
     )
-    return dict(
-        gse=gse,
-        genes=a.n_vars,
-        ambiguous=int(collision.sum()),
-        ensembl=int(ensembl.str.startswith("ENSMUSG").sum()),
-        remapped=int(original.str.upper().eq("EMR1").sum()),
-    )
+    return {
+        "gse": gse,
+        "genes": a.n_vars,
+        "ambiguous": int(collision.sum()),
+        "ensembl": int(ensembl.str.startswith("ENSMUSG").sum()),
+        "remapped": int(original.str.upper().eq("EMR1").sum()),
+    }
 
 
 def quality(a):
@@ -73,7 +84,7 @@ def doublet_calls(a, gse):
     a.obs["doublet"] = False
     a.obs["score"] = np.nan
     for capture, ids in a.obs.groupby("capture", observed=True).groups.items():
-        record = dict(gse=gse, capture=capture, n=len(ids))
+        record = {"gse": gse, "capture": capture, "n": len(ids)}
         if gse in {TPM, "GSE173524"} or len(ids) < 100:
             status = "TPM" if gse == TPM else ("HTO" if gse == "GSE173524" else "small")
             records.append(dict(**record, status=status))

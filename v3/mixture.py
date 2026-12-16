@@ -2,15 +2,19 @@
 
 import pandas as pd
 import scanpy as sc
-
 from embed import harmony
-from features import shared_counts, select_hvg
-from settings import RUN, SCOPES, save
+from features import select_hvg, shared_counts
 from sensitivity import evaluate
+from settings import RUN, SCOPES, save
 
 
 def main():
     first = pd.read_pickle(RUN / "first.pkl")
+    # These are post hoc omissions. Avoid silently testing unrelated cells after renumbering.
+    expected = {22: 31, 75: 246}
+    sizes = first.loc[first.selected, "cluster"].value_counts()
+    if any(sizes.get(k) != n for k, n in expected.items()):
+        raise ValueError("First-stage labels changed. Inspect selection.csv before testing 22/75.")
     rows = []
     for scope in ["count9", "all11"]:
         studies = SCOPES[scope]

@@ -6,9 +6,8 @@ import anndata as ad
 import igraph as ig
 import numpy as np
 import scanpy as sc
-from scipy import sparse
-
 from audit_inputs import require
+from scipy import sparse
 from settings import RUN
 
 
@@ -87,7 +86,7 @@ def project(tag):
     a.uns["neighbors"] = {
         "connectivities_key": "connectivities",
         "distances_key": "distances",
-        "params": dict(method="umap", metric="euclidean", n_neighbors=15, use_rep="X_pca"),
+        "params": {"method": "umap", "metric": "euclidean", "n_neighbors": 15, "use_rep": "X_pca"},
     }
     init = PCA(n_components=2, random_state=0).fit_transform(z)
     sc.tl.umap(a, random_state=0, init_pos=init, maxiter=150 if len(a) > 100000 else 200)

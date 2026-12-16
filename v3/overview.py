@@ -1,6 +1,7 @@
 """Plot the two SMA pools and the three-gene rule from the published tables."""
 
 from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd

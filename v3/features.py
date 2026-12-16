@@ -4,10 +4,20 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 import scanpy as sc
-from scipy import sparse
-
 from audit_inputs import require
-from settings import EXCLUDE, FIRST, FULL, GENES, N_HVG, PANELS, RUN, SEED, STUDIES, save
+from scipy import sparse
+from settings import (
+    EXCLUDE,
+    FIRST,
+    FULL,
+    GENES,
+    N_HVG,
+    PANELS,
+    RUN,
+    SEED,
+    STUDIES,
+    save,
+)
 
 
 def normalize(a):

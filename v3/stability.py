@@ -1,13 +1,13 @@
 """Use one exact k=20 search per embedding and reuse its prefixes in 45 partitions."""
 
 import sys
+
 import numpy as np
 import pandas as pd
-from sklearn.metrics import adjusted_rand_score
-
 from audit_inputs import require
 from graph import igraph_from_weights, leiden, neighbors, save_graph, weights
-from settings import RUN, GRID, save
+from settings import GRID, RUN, save
+from sklearn.metrics import adjusted_rand_score
 
 
 def proportions(groups, lab):
@@ -16,9 +16,15 @@ def proportions(groups, lab):
     sf, cf = sma / max(sma.sum(), 1), con / max(con.sum(), 1)
     rate = np.divide(sf, cf, out=np.full(len(n), np.nan), where=cf > 0)
     return pd.DataFrame(
-        dict(
-            n=n, SMA=sma, Con=con, SMA_fraction=sf, Con_fraction=cf, ratio=rate, difference=sf - cf
-        )
+        {
+            "n": n,
+            "SMA": sma,
+            "Con": con,
+            "SMA_fraction": sf,
+            "Con_fraction": cf,
+            "ratio": rate,
+            "difference": sf - cf,
+        }
     ).rename_axis("cluster")
 
 
@@ -29,15 +35,15 @@ def match(reference, trial):
     dest = j.argmax(axis=1)
     common = cross[np.arange(len(a)), dest]
     return pd.DataFrame(
-        dict(
-            cluster=np.unique(reference),
-            match=np.unique(trial)[dest],
-            overlap=common,
-            jaccard=j.max(axis=1),
-            recall=common / a,
-            purity=common / b[dest],
-            ari=adjusted_rand_score(reference, trial),
-        )
+        {
+            "cluster": np.unique(reference),
+            "match": np.unique(trial)[dest],
+            "overlap": common,
+            "jaccard": j.max(axis=1),
+            "recall": common / a,
+            "purity": common / b[dest],
+            "ari": adjusted_rand_score(reference, trial),
+        }
     )
 
 
@@ -46,16 +52,16 @@ def summarize(detail):
     for cl, block in detail.groupby("cluster"):
         same_settings = block.loc[block.k.eq(15) & block.res.eq(1.0)]
         same_seed = block.loc[block.seed.eq(0)]
-        row = dict(
-            cluster=cl,
-            J60=int((block.jaccard >= 0.6).sum()),
-            Jmed=block.jaccard.median(),
-            Jmin=block.jaccard.min(),
-            recall=block.recall.median(),
-            purity=block.purity.median(),
-            above1=int((block.ratio > 1).sum()),
-            defined=block.ratio.count(),
-        )
+        row = {
+            "cluster": cl,
+            "J60": int((block.jaccard >= 0.6).sum()),
+            "Jmed": block.jaccard.median(),
+            "Jmin": block.jaccard.min(),
+            "recall": block.recall.median(),
+            "purity": block.purity.median(),
+            "above1": int((block.ratio > 1).sum()),
+            "defined": block.ratio.count(),
+        }
         for name, test in [("seed", same_settings), ("params", same_seed)]:
             row["J_" + name] = test.jaccard.median()
             row["up_" + name] = (test.ratio > 1).mean()

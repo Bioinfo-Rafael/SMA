@@ -6,12 +6,12 @@ ranks against Scanpy, which remains the source of the reported marker tables.
 """
 
 import sys
+
 import numpy as np
 import pandas as pd
+from features import log_expression, shared_counts
 from scipy import sparse
 from scipy.stats import rankdata
-
-from features import shared_counts, log_expression
 from settings import RUN, SCOPES, TABLE, save
 
 
@@ -50,7 +50,7 @@ def rank_sets(tag, index, names, matrix, center, scale):
     for row in detail.itertuples():
         one = sets[base, row.cluster]
         two = sets[row.run, row.match]
-        out = dict(run=row.run, cluster=row.cluster, match=row.match)
+        out = {"run": row.run, "cluster": row.cluster, "match": row.match}
         for cutoff in [15, 50, 100]:
             out[f"shared_{cutoff}"] = len(set(one[:cutoff]) & set(two[:cutoff]))
         results.append(out)

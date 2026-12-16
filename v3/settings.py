@@ -52,14 +52,14 @@ EXTRA = {
     "Sex": "Xist Ddx3y Kdm5d Uty",
 }
 PLOT_PANELS = {**PANELS, **{k: v.upper().split() for k, v in {**LINEAGES, **EXTRA}.items()}}
-V6 = json.loads((HERE / "config.json").read_text())["panels"]
+V6_CONFIG = HERE / "config.json"
+if not V6_CONFIG.is_file():
+    V6_CONFIG = HERE.parent / "v2/repro/config.json"
+V6 = json.loads(V6_CONFIG.read_text())["panels"]
 OTHER = "Smn1 Xist Ddx3y Eif2s3y Kdm5d Uty".upper().split()
-EXCLUDE = set(
-    OTHER
-    + sum((PANELS[k] for k in FIRST), [])
-    + [g.upper() for genes in V6.values() for g in genes]
-)
-GENES = sorted(set(sum(PLOT_PANELS.values(), []) + list(EXCLUDE)))
+EXCLUDE = set(OTHER).union(*(PANELS[k] for k in FIRST))
+EXCLUDE.update(g.upper() for genes in V6.values() for g in genes)
+GENES = sorted(EXCLUDE.union(*PLOT_PANELS.values()))
 N_HVG = 2000
 SEED = 0
 K = 15
