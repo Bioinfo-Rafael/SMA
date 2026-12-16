@@ -213,7 +213,12 @@ def summarize():
                 ("sample", k, ix) for k, ix in m.groupby("gsm").groups.items()
             )
         for method, cluster, ix in comparisons:
-            for group, sub in [("all", m.loc[ix]), *list(m.loc[ix].groupby("group"))]:
+            parts = [("all", m.loc[ix])]
+            if method in {"overall", "sample"} or (
+                method == "subset" and cluster in {"high_both", "rest"}
+            ):
+                parts.extend(m.loc[ix].groupby("group"))
+            for group, sub in parts:
                 if method == "sample" and group == "all":
                     continue
                 flags = cells.loc[sub.index]
@@ -329,18 +334,18 @@ def summarize():
         )
         assert z.n.sum() == 4087 and z.strict.sum() == 37
     ref = pd.read_csv(H.parents[1] / "review_20261215/markers.csv")
-    v = (
-        pd.DataFrame(values)
-        .query("set=='june' and group!='all' and cluster in ['7','other','all']")
-        .copy()
-    )
+    ref["total"] = ref.cells * ref.mean_log1p_CP10k
+    pooled = ref.groupby(["subset", "gene"], as_index=False)[
+        ["cells", "detected", "total"]
+    ].sum()
+    v = result.query(
+        "set=='june' and group=='all' and cluster in ['7','other','all']"
+    ).copy()
     v["subset"] = v.cluster.replace({"7": "C7"})
-    test = v.merge(ref, on=["subset", "gene", "group"])
-    assert (
-        len(test) == len(set(allgenes) & set(ref.gene)) * 6
-        and (test.detected_x == test.detected_y).all()
-    )
-    assert np.allclose(test["mean"], test.mean_log1p_CP10k, atol=1e-5)
+    test = v.merge(pooled, on=["subset", "gene"], validate="one_to_one")
+    assert len(test) == len(set(allgenes) & set(ref.gene)) * 3
+    assert (test.n == test.cells).all() and (test.detected_x == test.detected_y).all()
+    assert np.allclose(test["mean"], test.total / test.cells, atol=1e-5)
 
 
 if __name__ == "__main__":

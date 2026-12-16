@@ -1,4 +1,4 @@
-"""Paired expression dot plots and signed within-cluster contrasts for report 8."""
+"""Pooled cluster expression and one-versus-rest differences for report 8."""
 
 import matplotlib as mpl
 
@@ -13,7 +13,6 @@ src = pd.read_csv(O / "genes.csv")
 joint = pd.read_csv(O / "joint.csv")
 ink = "#16354a"
 cool = "#067774"
-warm = "#bd4826"
 tone = LinearSegmentedColormap.from_list(
     "scale", ["#edf4fb", "#70ccc0", "#166893", "#142953"]
 )
@@ -32,32 +31,35 @@ rows = []
 
 
 def panel(tag, method, title):
-    group = src[
-        (src["set"] == tag)
-        & src.gene.isin(genes)
-        & src.group.isin(["Con", "SMA"])
-        & src.method.isin([method, "overall"])
-    ].copy()
-    ids = ["all"] + sorted([k for k in group.cluster.unique() if k.isdigit()], key=int)
-    d = group.set_index(["cluster", "group", "gene"])
+    def pooled(table):
+        return table[
+            (table["set"] == tag)
+            & (table.method == method)
+            & (table.group == "all")
+            & table.cluster.str.isdigit()
+        ]
 
-    def get(col, origin):
-        return d[col].unstack("gene").xs(origin, level="group").loc[ids, genes].values
+    j = pooled(joint).set_index("cluster")
+    ids = sorted(j.index, key=int)
+    d = pooled(src)
 
-    m1, m0 = get("mean", "SMA"), get("mean", "Con")
-    n1, n0 = get("n", "SMA")[:, 0], get("n", "Con")[:, 0]
-    p1, p0 = get("pct", "SMA"), get("pct", "Con")
-    j = joint[(joint["set"] == tag) & joint.method.isin([method, "overall"])].set_index(
-        ["cluster", "group"]
-    )
+    def get(col):
+        return (
+            d.pivot(index="cluster", columns="gene", values=col).loc[ids, genes].values
+        )
+
+    a, b, diffs = get("mean"), get("pct"), get("rest_delta")
+    sizes = j.loc[ids, "n"].to_numpy()
+    assert sizes.sum() == (4087 if tag == "current" else 3006)
+    assert np.isfinite(diffs).all()
     heights = len(ids)
-    f = plt.figure(figsize=(15.5, heights * 0.72 + 3.25))
+    f = plt.figure(figsize=(15.5, heights * 0.50 + 3.25))
     h = f.get_figheight()
     ax = f.add_axes([0.149, 1.48 / h, 0.786, (h - 3.2) / h])
     f.text(
         0.025,
         1 - 0.32 / h,
-        title + "    /    SMA and control",
+        title + "    /    Expression by cluster",
         weight="bold",
         size=20,
         va="top",
@@ -65,7 +67,7 @@ def panel(tag, method, title):
     f.text(
         0.025,
         1 - 0.82 / h,
-        "Within each pair, SMA is above control. Numbers at right count cells meeting all three relative thresholds.",
+        "Each row pools all cells in one cluster. Hits count cells with high Apoe, high Tyrobp and low Trem2.",
         size=12,
         color="#465f76",
         va="top",
@@ -89,9 +91,9 @@ def panel(tag, method, title):
             [left - 0.42, right + 0.42], [-0.69, -0.69], color="#9db2c2", clip_on=False
         )
     ax.text(
-        -1.1,
+        -1.23,
         -0.92,
-        "ID    /    group (n)",
+        "Cluster (n)",
         ha="center",
         size=11,
         weight="bold",
@@ -101,56 +103,40 @@ def panel(tag, method, title):
         13.28, -0.92, "Hits   (%)", ha="center", size=11, weight="bold", clip_on=False
     )
     for i, cl in enumerate(ids):
-        ax.axhspan(
-            2 * i - 0.5,
-            2 * i + 1.5,
-            color="#e6eef3" if i == 0 else ("#f2f6f8" if i % 2 == 0 else "white"),
-            lw=0,
-        )
+        n = sizes[i]
+        num = j.at[cl, "strict"]
+        ax.axhspan(i - 0.5, i + 0.5, color="#f2f6f8" if i % 2 == 0 else "white", lw=0)
         ax.text(
-            -2.15,
-            2 * i + 0.5,
-            cl.upper(),
+            -1.23,
+            i,
+            f"{cl}   ({n:,})",
             ha="center",
             va="center",
             weight="bold",
-            size=12,
+            size=11,
         )
-        for offset, (g, n) in enumerate([("SMA", n1[i]), ("Con", n0[i])]):
-            num = j.at[(cl, g), "strict"]
-            ax.text(
-                -0.63,
-                i * 2 + offset,
-                f"{g}  ({n:,})",
-                color=warm if offset == 0 else cool,
-                ha="right",
-                va="center",
-                fontsize=10.7,
-            )
-            ax.text(
-                12.61,
-                i * 2 + offset,
-                f"{num}   ({100 * num / n:.2f})",
-                color=warm if offset == 0 else cool,
-                va="center",
-                fontsize=10,
-            )
-        delta = m1[i] - m0[i]
+        ax.text(
+            13.28,
+            i,
+            f"{num}   ({100 * num / n:.2f})",
+            ha="center",
+            va="center",
+            fontsize=10,
+        )
+        delta = diffs[i]
         rows.append(
             {
                 "set": tag,
                 "method": method,
                 "cluster": cl,
-                "sma_n": n1[i],
-                "con_n": n0[i],
+                "n": n,
+                "n_rest": sizes.sum() - n,
                 "all_three_directions": bool(
                     delta[0] > 0 and delta[1] > 0 and delta[2] < 0
                 ),
                 **dict(zip(genes, delta)),
             }
         )
-    a = np.stack([m1, m0], axis=1).reshape(-1, 13)
-    b = np.stack([p1, p0], axis=1).reshape(-1, 13)
     yy, xx = np.indices(a.shape)
     ax.scatter(
         xx,
@@ -170,7 +156,7 @@ def panel(tag, method, title):
         xticklabels=genes,
         yticks=[],
         xlim=(-0.5, 12.5),
-        ylim=(2 * heights - 0.5, -0.5),
+        ylim=(heights - 0.5, -0.5),
     )
     ax.tick_params(axis="x", pad=7)
     for spine in ax.spines.values():
@@ -195,10 +181,11 @@ def panel(tag, method, title):
         orientation="horizontal",
         ticks=[0, 0.25, 0.5, 0.75, 1],
     )
-    f.savefig(O / f"{method}_paired.png", dpi=150, bbox_inches="tight", pad_inches=0.24)
+    f.savefig(O / f"{method}_dot.png", dpi=150, bbox_inches="tight", pad_inches=0.24)
     plt.close(f)
 
-    a = m1 - m0
+    a = diffs
+    limit = np.ceil(np.abs(a).max() * 2) / 2
     f, ax = plt.subplots(figsize=(14, heights * 0.48 + 2.45))
     f.subplots_adjust(
         left=0.155,
@@ -209,18 +196,15 @@ def panel(tag, method, title):
     f.text(
         0.03,
         1 - 0.23 / f.get_figheight(),
-        title + "    /    SMA minus control",
+        title + "    /    Cluster mean minus mean of all other cells",
         va="top",
         weight="bold",
         size=18,
     )
-    ax.imshow(a, cmap=diff, vmin=-0.7, vmax=0.7, aspect="auto")
+    ax.imshow(a, cmap=diff, vmin=-limit, vmax=limit, aspect="auto")
     ax.set_xticks(range(13), genes)
     ax.xaxis.tick_top()
-    ax.set_yticks(
-        range(len(ids)), [f"{c.upper()}    ({s} / {t})" for c, s, t in zip(ids, n1, n0)]
-    )
-    ax.axhline(0.5, color="#8099a9", lw=1.5)
+    ax.set_yticks(range(len(ids)), [f"{c}    ({n:,})" for c, n in zip(ids, sizes)])
     for x in [2.5, 5.5, 8.5]:
         ax.axvline(x, color="#b8cbd5")
     for (i, k), value in np.ndenumerate(a):
@@ -231,26 +215,27 @@ def panel(tag, method, title):
             ha="center",
             va="center",
             size=10.5,
-            color="white" if abs(value) > 0.47 else ink,
+            color="white" if abs(value) > 0.64 * limit else ink,
         )
     for spine in ax.spines.values():
         spine.set_visible(False)
     f.text(
         0.032,
         0.51 / f.get_figheight(),
-        "Cluster (SMA / control cells)     •     Difference in mean log1p per 10k",
+        "Cluster (cells)     •     Difference in mean log1p per 10k",
         fontsize=11,
     )
     f.colorbar(
-        mpl.cm.ScalarMappable(cmap=diff, norm=mpl.colors.Normalize(-0.7, 0.7)),
+        mpl.cm.ScalarMappable(cmap=diff, norm=mpl.colors.Normalize(-limit, limit)),
         cax=f.add_axes(
             [0.65, 0.57 / f.get_figheight(), 0.29, 0.17 / f.get_figheight()]
         ),
         orientation="horizontal",
-        extend="both",
-        ticks=[-0.7, -0.35, 0, 0.35, 0.7],
+        ticks=np.linspace(-limit, limit, 5),
     )
-    f.savefig(O / f"{method}_delta.png", dpi=145, bbox_inches="tight", pad_inches=0.24)
+    f.savefig(
+        O / f"{method}_vs_rest.png", dpi=145, bbox_inches="tight", pad_inches=0.24
+    )
     plt.close(f)
 
 
@@ -262,5 +247,5 @@ if __name__ == "__main__":
     ]:
         panel("june" if method == "old" else "current", method, name)
     data = pd.DataFrame(rows)
-    data.to_csv(O / "delta.csv", index=False, float_format="%.7g")
+    data.to_csv(O / "cluster_vs_rest.csv", index=False, float_format="%.8g")
     print(data.groupby("method").all_three_directions.sum())
