@@ -4,6 +4,12 @@
 
 ## 研究定期レポート
 
+### 2026年12月16日　初回18・41の除外と再現性の検証（第7号、12月15日の続報）
+
+第6号のscVI 13・16・17の237細胞中230細胞は初回41由来で、初回18由来は0細胞だった。両方を除くとHVG上位30のうち26遺伝子が入れ替わり、6月の旧93細胞のうち83細胞も外れた。第6号のscVI 2は再学習と設定変更を組み合わせた45回中44回でJaccard指数0.60以上の集団として残った。
+
+[第7号の結果と実験条件](reports/20261215/07_cluster_exclusion.md) ｜ [初回と第6号scVIの細胞追跡](v2/repro/tables/seven/figures/origin.png) ｜ [scVIの4条件のUMAP](v2/repro/tables/seven/figures/scvi_clusters.png) ｜ [上位30遺伝子](v2/repro/tables/seven/figures/scvi_top30.png) ｜ [設定とseedの比較](v2/repro/tables/seven/figures/scvi_tuning.png)
+
 ### 2026年12月15日　ミクログリア候補の再分類とSMA群での増加を検証（第6号）
 
 **SMA由来の細胞だけで構成されたクラスタは、当初の38回の解析で0件だった。** scVIで得たクラスタ2（238細胞）が候補細胞に占める割合は、SMA群で6.75%（175/2,594）、同腹対照群で3.35%（63/1,883）と、SMA群で2.02倍だった。
