@@ -1,0 +1,13 @@
+scope,strata,group,n,observed,expected,observed_over_expected
+all,library,SMA,2467,292,169.68829,1.7208023
+all,library,Con,1620,136,62.265432,2.1841975
+all,library_depth,SMA,2467,292,236.04683,1.2370427
+all,library_depth,Con,1620,136,100.14034,1.3580941
+all,library_depth_stress,SMA,2467,292,252.00456,1.1587092
+all,library_depth_stress,Con,1620,136,107.84917,1.2610204
+resident_noncycling,library,SMA,1906,239,147.35677,1.621914
+resident_noncycling,library,Con,1239,119,61.914447,1.922007
+resident_noncycling,library_depth,SMA,1906,239,193.8694,1.2327887
+resident_noncycling,library_depth,Con,1239,119,85.836332,1.3863593
+resident_noncycling,library_depth_stress,SMA,1906,239,203.85982,1.1723742
+resident_noncycling,library_depth_stress,Con,1239,119,91.596204,1.2991805
