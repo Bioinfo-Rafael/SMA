@@ -1,0 +1,15 @@
+# CUDA 12.8, Python 3.12.14, Linux. Used on rafael in .venv-gpu.
+--extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements.txt
+scanpy==1.12.1
+scvi-tools==1.4.3
+harmonypy==2.0.0
+scikit-image==0.26.0
+scikit-learn==1.8.0
+numba==0.65.1
+torch==2.11.0+cu128
+lightning==2.6.5
+umap-learn==0.6.0
+igraph==1.0.0
+matplotlib==3.11.2
+seaborn==0.13.2

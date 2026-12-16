@@ -145,7 +145,7 @@ def feature_sets(before, after, raw):
     return pd.DataFrame(rows)
 
 
-def sample_counts(data, final):
+def sample_lookup(data, final):
     """Read only required sidecar columns. Keep the original v2 labels for comparison."""
     cols = ["cell_uid", "sample_label", "gsm_id", "meta_SampleID", "meta_orig.ident"]
     chunks = pd.read_csv(
@@ -175,6 +175,12 @@ def sample_counts(data, final):
     codes = df.index[mask].str.extract(r"-([ACGT]{8}):", expand=False)
     df.loc[mask, "sample"] = codes.map(lookup)
     require(df["sample"].notna().all() and not df["sample"].eq("unknown").any(), "sample ID")
+    return df["sample"]
+
+
+def sample_counts(data, final):
+    df = final[["source_accession", "Condition"]].copy()
+    df["sample"] = sample_lookup(data, final)
     return (
         df.groupby(["source_accession", "sample", "Condition"], observed=True, sort=True)
         .size()

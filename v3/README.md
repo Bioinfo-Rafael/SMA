@@ -37,3 +37,25 @@ PYTHON=v2/.venv/bin/python bash v3/run_review.sh
 - [QC](tables/qc.csv)の `input_rows` は02の行数で、空ドロップレットを含みうる。`fractional_entries` は04a〜cの保存行列全体の小数要素数。`duplicate_symbols` は大文字化後、同じ記号の2件目以降の行数。
 - [遺伝子数](tables/feature_sets.csv)は各段階に04dと同じ大文字化と重複番号付与を適用した集計。[指定セット](markers.csv)の[収録状況](tables/markers.csv)は、04a〜cに列が残る場合を present、02にだけ列がある場合を filtered、02にも同名の列がない場合を absent とした。別名は未統合。パネル間で同じ遺伝子が複数回現れる。
 - [過去のID](tables/history.csv)は行ごとに独立した集合で、同じ細胞が複数行に含まれる。`curated_208629` はGSE208629だけとの共通数。`remote06_6` はリモート06のラベル6との共通数。[QC差分](tables/qc_difference.csv)のWTは同腹対照を指す。
+
+## 第2号以降をリモートで実行する
+
+ローカルで第1号の照合を終えてから、v3の実行コードと固定入力を転送する。大きなデータはリモートで読み込む。下記はリモートの新しい作業場所で再現する例である。既存の作業場所を使う場合は、結果の上書きを避けるために出力先を変更する。
+
+```bash
+# ローカルのSMA直下
+target=/home/suzuki/Learn/SMA/v3
+v2/.venv/bin/python v3/compare_history.py export --v2 v2 --work v3/results
+ssh rafael "mkdir -p $target"
+scp v3/*.py v3/*.sh v3/*.csv v3/results/reference.csv.gz \
+    v2/repro/frozen6/audit.csv.gz v2/repro/config.json "rafael:$target/"
+
+# リモートの /home/suzuki/Learn/SMA 直下
+export SMA_RUN="$(mktemp -d "$PWD/v3/run.XXXXXXXX")"
+source v3/env.sh
+"$PYTHON" v3/cortex.py
+bash v3/qc.sh
+bash v3/annotate.sh
+```
+
+[環境](environment.txt)はリモートのPython 3.12.14とCUDA 12.8で使用した主要パッケージ。[設定](settings.py)には研究の組合せ、seed、パネルとHVG除外規則を記載した。今回の出力先は `v3/results/`。検査用に残す全遺伝子の行列は `full/`、集計CSVは `tables/`、検体別の判定は `GSE番号_qc.csv.gz`、遺伝子IDの変換表は `feature_map.csv.gz` にある。Gitに収めた[集計CSV](outputs/tables/)で数値を確認できる。
