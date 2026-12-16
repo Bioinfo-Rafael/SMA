@@ -1,0 +1,11 @@
+a,b,shared,SMA_study,J,genes_15,genes_50,genes_100
+all11_harmony_3,count10_harmony_4,891,155,0.897281,15,49,98
+all11_harmony_3,count10_scvi_13,852,136,0.6142754,12,48,95
+all11_harmony_3,count9_harmony_0,221,129,0.2321429,12,45,92
+all11_harmony_3,count9_scvi_13,238,147,0.1905524,11,45,89
+count10_harmony_4,count10_scvi_13,840,130,0.591133,12,48,94
+count10_harmony_4,count9_harmony_0,228,129,0.2357808,12,44,92
+count10_harmony_4,count9_scvi_13,247,153,0.1957211,11,44,89
+count10_scvi_13,count9_harmony_0,210,121,0.1567164,10,44,91
+count10_scvi_13,count9_scvi_13,381,202,0.2569117,13,45,90
+count9_harmony_0,count9_scvi_13,222,132,0.3854167,10,46,95

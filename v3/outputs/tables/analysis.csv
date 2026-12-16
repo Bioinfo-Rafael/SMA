@@ -1,0 +1,9 @@
+analysis,cells,clusters,median_ARI,stable,priority
+all11_pca,71080,20,0.698725,13,0
+all11_harmony,71080,15,0.6519397,7,1
+count10_pca,70822,19,0.6693313,9,0
+count10_harmony,70822,16,0.5738368,4,1
+count10_scvi,70822,18,0.5520839,6,1
+count9_pca,26753,20,0.7767852,14,0
+count9_harmony,26753,16,0.6899891,8,1
+count9_scvi,26753,20,0.4988073,9,1

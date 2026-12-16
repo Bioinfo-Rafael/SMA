@@ -1,0 +1,5 @@
+# Temporary copies of v2 inputs on the execution host
+/audit.csv.gz
+/config.json
+/reference.csv.gz
+/run.*/

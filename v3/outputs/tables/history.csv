@@ -1,0 +1,17 @@
+reference,start,qc,stage1,core
+local06_7,98,95,93,17
+local06_all,66850,64660,63980,58321
+report6_qc,27397,27397,4287,3927
+report6_selected,4477,4477,4159,3800
+report8_all,4087,4087,3804,3762
+report8_pca11,189,189,189,186
+report8_pca4,286,286,286,256
+report8_pca5,298,298,298,295
+report8_pca8,298,298,295,293
+report8_scvi1,541,541,540,533
+report8_scvi3,225,225,225,219
+report8_scvi7,510,510,510,508
+report8_scvi8,327,327,327,302
+report9_pca5_scvi1,39,39,39,38
+report9_pca5_scvi7,128,128,128,128
+report9_pca5_scvi8,100,100,100,98

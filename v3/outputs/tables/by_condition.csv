@@ -1,0 +1,287 @@
+gse,age,genotype,treatment,positive,den,state,fraction
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,4,619,all11_harmony_3,0.006462036
+GSE167198,3.5mo,SOD1-G93A,vehicle,3,388,all11_harmony_3,0.007731959
+GSE167198,3.5mo,WT,vehicle,3,475,all11_harmony_3,0.006315789
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,333,all11_harmony_3,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,324,all11_harmony_3,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,0,391,all11_harmony_3,0
+GSE173524,P90,SOD1-G93A,unspecified,0,9,all11_harmony_3,0
+GSE173524,P90,WT,unspecified,0,14,all11_harmony_3,0
+GSE178693,P100,SOD1-G93A,unspecified,5,208,all11_harmony_3,0.02403846
+GSE178693,P100,WT,unspecified,1,139,all11_harmony_3,0.007194245
+GSE206330,1mo,SOD1-G93A,unspecified,0,1173,all11_harmony_3,0
+GSE206330,1mo,WT,unspecified,0,353,all11_harmony_3,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,1008,all11_harmony_3,0
+GSE206330,2mo,WT,unspecified,0,974,all11_harmony_3,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1505,all11_harmony_3,0
+GSE206330,3mo,WT,unspecified,0,1004,all11_harmony_3,0
+GSE206330,4mo,SOD1-G93A,unspecified,0,2267,all11_harmony_3,0
+GSE206330,4mo,WT,unspecified,0,567,all11_harmony_3,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,46,1810,all11_harmony_3,0.02541436
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,121,2477,all11_harmony_3,0.04884941
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,0,1681,all11_harmony_3,0
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,0,1411,all11_harmony_3,0
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,121,all11_harmony_3,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,535,all11_harmony_3,0
+GSE287569,P120,SOD1-G93A,RIPK1i,44,3000,all11_harmony_3,0.01466667
+GSE287569,P120,SOD1-G93A,vehicle,39,2846,all11_harmony_3,0.01370344
+GSE287569,P120,WT,unspecified,1,1121,all11_harmony_3,0.0008920607
+GSE295514,11wk,rNLS8,3wk off DOX,637,24574,all11_harmony_3,0.02592171
+GSE295514,11wk,single transgenic,3wk off DOX,27,19495,all11_harmony_3,0.001384971
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,7,619,count10_harmony_4,0.01130856
+GSE167198,3.5mo,SOD1-G93A,vehicle,5,388,count10_harmony_4,0.0128866
+GSE167198,3.5mo,WT,vehicle,4,475,count10_harmony_4,0.008421053
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,333,count10_harmony_4,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,324,count10_harmony_4,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,2,391,count10_harmony_4,0.00511509
+GSE173524,P90,SOD1-G93A,unspecified,0,9,count10_harmony_4,0
+GSE173524,P90,WT,unspecified,0,14,count10_harmony_4,0
+GSE178693,P100,SOD1-G93A,unspecified,5,208,count10_harmony_4,0.02403846
+GSE178693,P100,WT,unspecified,2,139,count10_harmony_4,0.01438849
+GSE206330,1mo,SOD1-G93A,unspecified,0,1173,count10_harmony_4,0
+GSE206330,1mo,WT,unspecified,0,353,count10_harmony_4,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,1008,count10_harmony_4,0
+GSE206330,2mo,WT,unspecified,0,974,count10_harmony_4,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1505,count10_harmony_4,0
+GSE206330,3mo,WT,unspecified,1,1004,count10_harmony_4,0.0009960159
+GSE206330,4mo,SOD1-G93A,unspecified,0,2267,count10_harmony_4,0
+GSE206330,4mo,WT,unspecified,0,567,count10_harmony_4,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,53,1810,count10_harmony_4,0.02928177
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,125,2477,count10_harmony_4,0.05046427
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,0,1681,count10_harmony_4,0
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,0,1411,count10_harmony_4,0
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,121,count10_harmony_4,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,535,count10_harmony_4,0
+GSE287569,P120,SOD1-G93A,RIPK1i,48,3000,count10_harmony_4,0.016
+GSE287569,P120,SOD1-G93A,vehicle,40,2846,count10_harmony_4,0.01405481
+GSE287569,P120,WT,unspecified,1,1121,count10_harmony_4,0.0008920607
+GSE295514,11wk,rNLS8,3wk off DOX,630,24574,count10_harmony_4,0.02563685
+GSE295514,11wk,single transgenic,3wk off DOX,30,19495,count10_harmony_4,0.001538856
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,1,619,count10_scvi_13,0.001615509
+GSE167198,3.5mo,SOD1-G93A,vehicle,0,388,count10_scvi_13,0
+GSE167198,3.5mo,WT,vehicle,1,475,count10_scvi_13,0.002105263
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,333,count10_scvi_13,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,1,324,count10_scvi_13,0.00308642
+GSE167327,3.5mo,Optn Knockout,Vehicle,1,391,count10_scvi_13,0.002557545
+GSE173524,P90,SOD1-G93A,unspecified,0,9,count10_scvi_13,0
+GSE173524,P90,WT,unspecified,0,14,count10_scvi_13,0
+GSE178693,P100,SOD1-G93A,unspecified,5,208,count10_scvi_13,0.02403846
+GSE178693,P100,WT,unspecified,1,139,count10_scvi_13,0.007194245
+GSE206330,1mo,SOD1-G93A,unspecified,0,1173,count10_scvi_13,0
+GSE206330,1mo,WT,unspecified,0,353,count10_scvi_13,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,1008,count10_scvi_13,0
+GSE206330,2mo,WT,unspecified,0,974,count10_scvi_13,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1505,count10_scvi_13,0
+GSE206330,3mo,WT,unspecified,1,1004,count10_scvi_13,0.0009960159
+GSE206330,4mo,SOD1-G93A,unspecified,0,2267,count10_scvi_13,0
+GSE206330,4mo,WT,unspecified,0,567,count10_scvi_13,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,50,1810,count10_scvi_13,0.02762431
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,162,2477,count10_scvi_13,0.0654017
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,22,1681,count10_scvi_13,0.01308745
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,27,1411,count10_scvi_13,0.01913536
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,121,count10_scvi_13,0
+GSE242939,16wk,SOD1-G93A,vehicle,7,535,count10_scvi_13,0.01308411
+GSE287569,P120,SOD1-G93A,RIPK1i,66,3000,count10_scvi_13,0.022
+GSE287569,P120,SOD1-G93A,vehicle,66,2846,count10_scvi_13,0.02319044
+GSE287569,P120,WT,unspecified,5,1121,count10_scvi_13,0.004460303
+GSE295514,11wk,rNLS8,3wk off DOX,845,24574,count10_scvi_13,0.03438594
+GSE295514,11wk,single transgenic,3wk off DOX,47,19495,count10_scvi_13,0.002410875
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,6,619,count9_harmony_0,0.009693053
+GSE167198,3.5mo,SOD1-G93A,vehicle,3,388,count9_harmony_0,0.007731959
+GSE167198,3.5mo,WT,vehicle,6,475,count9_harmony_0,0.01263158
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,333,count9_harmony_0,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,324,count9_harmony_0,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,3,391,count9_harmony_0,0.007672634
+GSE173524,P90,SOD1-G93A,unspecified,0,9,count9_harmony_0,0
+GSE173524,P90,WT,unspecified,0,14,count9_harmony_0,0
+GSE178693,P100,SOD1-G93A,unspecified,4,208,count9_harmony_0,0.01923077
+GSE178693,P100,WT,unspecified,1,139,count9_harmony_0,0.007194245
+GSE206330,1mo,SOD1-G93A,unspecified,0,1173,count9_harmony_0,0
+GSE206330,1mo,WT,unspecified,0,353,count9_harmony_0,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,1008,count9_harmony_0,0
+GSE206330,2mo,WT,unspecified,0,974,count9_harmony_0,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1505,count9_harmony_0,0
+GSE206330,3mo,WT,unspecified,1,1004,count9_harmony_0,0.0009960159
+GSE206330,4mo,SOD1-G93A,unspecified,0,2267,count9_harmony_0,0
+GSE206330,4mo,WT,unspecified,0,567,count9_harmony_0,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,33,1810,count9_harmony_0,0.01823204
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,102,2477,count9_harmony_0,0.04117885
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,0,1681,count9_harmony_0,0
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,0,1411,count9_harmony_0,0
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,121,count9_harmony_0,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,535,count9_harmony_0,0
+GSE287569,P120,SOD1-G93A,RIPK1i,47,3000,count9_harmony_0,0.01566667
+GSE287569,P120,SOD1-G93A,vehicle,35,2846,count9_harmony_0,0.01229796
+GSE287569,P120,WT,unspecified,1,1121,count9_harmony_0,0.0008920607
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,3,619,count9_scvi_13,0.004846527
+GSE167198,3.5mo,SOD1-G93A,vehicle,0,388,count9_scvi_13,0
+GSE167198,3.5mo,WT,vehicle,2,475,count9_scvi_13,0.004210526
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,333,count9_scvi_13,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,1,324,count9_scvi_13,0.00308642
+GSE167327,3.5mo,Optn Knockout,Vehicle,1,391,count9_scvi_13,0.002557545
+GSE173524,P90,SOD1-G93A,unspecified,0,9,count9_scvi_13,0
+GSE173524,P90,WT,unspecified,0,14,count9_scvi_13,0
+GSE178693,P100,SOD1-G93A,unspecified,4,208,count9_scvi_13,0.01923077
+GSE178693,P100,WT,unspecified,1,139,count9_scvi_13,0.007194245
+GSE206330,1mo,SOD1-G93A,unspecified,0,1173,count9_scvi_13,0
+GSE206330,1mo,WT,unspecified,0,353,count9_scvi_13,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,1008,count9_scvi_13,0
+GSE206330,2mo,WT,unspecified,0,974,count9_scvi_13,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1505,count9_scvi_13,0
+GSE206330,3mo,WT,unspecified,1,1004,count9_scvi_13,0.0009960159
+GSE206330,4mo,SOD1-G93A,unspecified,1,2267,count9_scvi_13,0.0004411116
+GSE206330,4mo,WT,unspecified,0,567,count9_scvi_13,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,108,1810,count9_scvi_13,0.05966851
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,249,2477,count9_scvi_13,0.1005248
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,23,1681,count9_scvi_13,0.01368233
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,26,1411,count9_scvi_13,0.01842665
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,121,count9_scvi_13,0
+GSE242939,16wk,SOD1-G93A,vehicle,3,535,count9_scvi_13,0.005607477
+GSE287569,P120,SOD1-G93A,RIPK1i,60,3000,count9_scvi_13,0.02
+GSE287569,P120,SOD1-G93A,vehicle,69,2846,count9_scvi_13,0.02424455
+GSE287569,P120,WT,unspecified,4,1121,count9_scvi_13,0.003568243
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,0,153,triple,0
+GSE167198,3.5mo,SOD1-G93A,vehicle,0,134,triple,0
+GSE167198,3.5mo,WT,vehicle,0,163,triple,0
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,131,triple,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,212,triple,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,1,210,triple,0.004761905
+GSE173524,P90,SOD1-G93A,unspecified,0,6,triple,0
+GSE173524,P90,WT,unspecified,0,11,triple,0
+GSE178693,P100,SOD1-G93A,unspecified,3,110,triple,0.02727273
+GSE178693,P100,WT,unspecified,4,89,triple,0.04494382
+GSE206330,1mo,SOD1-G93A,unspecified,0,1143,triple,0
+GSE206330,1mo,WT,unspecified,0,348,triple,0
+GSE206330,2mo,SOD1-G93A,unspecified,1,993,triple,0.001007049
+GSE206330,2mo,WT,unspecified,0,960,triple,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1477,triple,0
+GSE206330,3mo,WT,unspecified,0,985,triple,0
+GSE206330,4mo,SOD1-G93A,unspecified,0,2256,triple,0
+GSE206330,4mo,WT,unspecified,0,563,triple,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,135,1309,triple,0.1031322
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,246,1892,triple,0.1300211
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,0,899,triple,0
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,0,792,triple,0
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,14,triple,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,97,triple,0
+GSE287569,P120,SOD1-G93A,RIPK1i,3,2825,triple,0.001061947
+GSE287569,P120,SOD1-G93A,vehicle,4,2681,triple,0.001491981
+GSE287569,P120,WT,unspecified,0,1089,triple,0
+GSE295514,11wk,rNLS8,3wk off DOX,481,23171,triple,0.02075871
+GSE295514,11wk,single transgenic,3wk off DOX,32,18896,triple,0.00169348
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,0,153,home_triple,0
+GSE167198,3.5mo,SOD1-G93A,vehicle,0,134,home_triple,0
+GSE167198,3.5mo,WT,vehicle,0,163,home_triple,0
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,131,home_triple,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,212,home_triple,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,0,210,home_triple,0
+GSE173524,P90,SOD1-G93A,unspecified,0,6,home_triple,0
+GSE173524,P90,WT,unspecified,0,11,home_triple,0
+GSE178693,P100,SOD1-G93A,unspecified,1,110,home_triple,0.009090909
+GSE178693,P100,WT,unspecified,1,89,home_triple,0.01123596
+GSE206330,1mo,SOD1-G93A,unspecified,0,1143,home_triple,0
+GSE206330,1mo,WT,unspecified,0,348,home_triple,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,993,home_triple,0
+GSE206330,2mo,WT,unspecified,0,960,home_triple,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1477,home_triple,0
+GSE206330,3mo,WT,unspecified,0,985,home_triple,0
+GSE206330,4mo,SOD1-G93A,unspecified,0,2256,home_triple,0
+GSE206330,4mo,WT,unspecified,0,563,home_triple,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,113,1309,home_triple,0.08632544
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,203,1892,home_triple,0.1072939
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,0,899,home_triple,0
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,0,792,home_triple,0
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,14,home_triple,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,97,home_triple,0
+GSE287569,P120,SOD1-G93A,RIPK1i,3,2825,home_triple,0.001061947
+GSE287569,P120,SOD1-G93A,vehicle,4,2681,home_triple,0.001491981
+GSE287569,P120,WT,unspecified,0,1089,home_triple,0
+GSE295514,11wk,rNLS8,3wk off DOX,436,23171,home_triple,0.01881662
+GSE295514,11wk,single transgenic,3wk off DOX,14,18896,home_triple,0.0007408975
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,0,153,home_no_late,0
+GSE167198,3.5mo,SOD1-G93A,vehicle,0,134,home_no_late,0
+GSE167198,3.5mo,WT,vehicle,0,163,home_no_late,0
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,131,home_no_late,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,212,home_no_late,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,0,210,home_no_late,0
+GSE173524,P90,SOD1-G93A,unspecified,0,6,home_no_late,0
+GSE173524,P90,WT,unspecified,0,11,home_no_late,0
+GSE178693,P100,SOD1-G93A,unspecified,0,110,home_no_late,0
+GSE178693,P100,WT,unspecified,1,89,home_no_late,0.01123596
+GSE206330,1mo,SOD1-G93A,unspecified,0,1143,home_no_late,0
+GSE206330,1mo,WT,unspecified,0,348,home_no_late,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,993,home_no_late,0
+GSE206330,2mo,WT,unspecified,0,960,home_no_late,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1477,home_no_late,0
+GSE206330,3mo,WT,unspecified,0,985,home_no_late,0
+GSE206330,4mo,SOD1-G93A,unspecified,0,2256,home_no_late,0
+GSE206330,4mo,WT,unspecified,0,563,home_no_late,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,73,1309,home_no_late,0.05576776
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,148,1892,home_no_late,0.0782241
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,0,899,home_no_late,0
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,0,792,home_no_late,0
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,14,home_no_late,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,97,home_no_late,0
+GSE287569,P120,SOD1-G93A,RIPK1i,1,2825,home_no_late,0.0003539823
+GSE287569,P120,SOD1-G93A,vehicle,0,2681,home_no_late,0
+GSE287569,P120,WT,unspecified,0,1089,home_no_late,0
+GSE295514,11wk,rNLS8,3wk off DOX,26,23171,home_no_late,0.001122092
+GSE295514,11wk,single transgenic,3wk off DOX,9,18896,home_no_late,0.0004762913
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,0,153,high,0
+GSE167198,3.5mo,SOD1-G93A,vehicle,0,134,high,0
+GSE167198,3.5mo,WT,vehicle,0,163,high,0
+GSE167327,3.5mo,Optn Floxed,Vehicle,0,131,high,0
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,212,high,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,0,210,high,0
+GSE173524,P90,SOD1-G93A,unspecified,0,6,high,0
+GSE173524,P90,WT,unspecified,0,11,high,0
+GSE178693,P100,SOD1-G93A,unspecified,1,110,high,0.009090909
+GSE178693,P100,WT,unspecified,0,89,high,0
+GSE206330,1mo,SOD1-G93A,unspecified,0,1143,high,0
+GSE206330,1mo,WT,unspecified,0,348,high,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,993,high,0
+GSE206330,2mo,WT,unspecified,0,960,high,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1477,high,0
+GSE206330,3mo,WT,unspecified,0,985,high,0
+GSE206330,4mo,SOD1-G93A,unspecified,0,2256,high,0
+GSE206330,4mo,WT,unspecified,0,563,high,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,78,1309,high,0.05958747
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,120,1892,high,0.06342495
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,0,899,high,0
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,0,792,high,0
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,14,high,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,97,high,0
+GSE287569,P120,SOD1-G93A,RIPK1i,2,2825,high,0.0007079646
+GSE287569,P120,SOD1-G93A,vehicle,1,2681,high,0.0003729952
+GSE287569,P120,WT,unspecified,0,1089,high,0
+GSE295514,11wk,rNLS8,3wk off DOX,202,23171,high,0.008717794
+GSE295514,11wk,single transgenic,3wk off DOX,9,18896,high,0.0004762913
+GSE167198,3.5mo,SOD1-G93A,Nec-1s,1,619,cycling,0.001615509
+GSE167198,3.5mo,SOD1-G93A,vehicle,0,388,cycling,0
+GSE167198,3.5mo,WT,vehicle,0,475,cycling,0
+GSE167327,3.5mo,Optn Floxed,Vehicle,1,333,cycling,0.003003003
+GSE167327,3.5mo,Optn Knockout,Necrostatin-1s,0,324,cycling,0
+GSE167327,3.5mo,Optn Knockout,Vehicle,1,391,cycling,0.002557545
+GSE173524,P90,SOD1-G93A,unspecified,0,9,cycling,0
+GSE173524,P90,WT,unspecified,0,14,cycling,0
+GSE178693,P100,SOD1-G93A,unspecified,7,208,cycling,0.03365385
+GSE178693,P100,WT,unspecified,1,139,cycling,0.007194245
+GSE206330,1mo,SOD1-G93A,unspecified,0,1173,cycling,0
+GSE206330,1mo,WT,unspecified,0,353,cycling,0
+GSE206330,2mo,SOD1-G93A,unspecified,0,1008,cycling,0
+GSE206330,2mo,WT,unspecified,0,974,cycling,0
+GSE206330,3mo,SOD1-G93A,unspecified,0,1505,cycling,0
+GSE206330,3mo,WT,unspecified,0,1004,cycling,0
+GSE206330,4mo,SOD1-G93A,unspecified,0,2267,cycling,0
+GSE206330,4mo,WT,unspecified,0,567,cycling,0
+GSE208629,P4,mSmn+/- hSMN2(2tg/0),unspecified,126,1810,cycling,0.06961326
+GSE208629,P4,mSmn-/- hSMN2(2tg/0),unspecified,237,2477,cycling,0.09568026
+GSE219201,P110,SOD1-G93A PHD1+/+,unspecified,18,1681,cycling,0.01070791
+GSE219201,P110,SOD1-G93A PHD1-/-,unspecified,14,1411,cycling,0.009922041
+GSE242939,16wk,SOD1-G93A,PF-04457845,0,121,cycling,0
+GSE242939,16wk,SOD1-G93A,vehicle,0,535,cycling,0
+GSE287569,P120,SOD1-G93A,RIPK1i,77,3000,cycling,0.02566667
+GSE287569,P120,SOD1-G93A,vehicle,75,2846,cycling,0.02635278
+GSE287569,P120,WT,unspecified,1,1121,cycling,0.0008920607
+GSE295514,11wk,rNLS8,3wk off DOX,847,24574,cycling,0.03446732
+GSE295514,11wk,single transgenic,3wk off DOX,54,19495,cycling,0.002769941
