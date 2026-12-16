@@ -1,0 +1,8 @@
+Condition,n_genes_by_counts,total_counts,pct_counts_mt,qc_reason_stage1
+SMA,7522,84077.0,1.9553505,high_genes
+WT,7044,35792.0,5.8588514,high_genes
+WT,7431,71523.0,5.160578,high_genes
+WT,7622,59929.0,5.3496637,high_genes
+WT,7742,78717.0,4.633053,high_genes
+WT,7006,54369.0,4.8152437,high_genes
+WT,8466,108806.0,5.127475,high_genes

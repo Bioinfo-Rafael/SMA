@@ -1,0 +1,17 @@
+reference,cells,curated_208629,final_04d,remote06_all,remote06_6
+local06_all,66850,3006,66850,66850,97
+local06_7,98,96,98,98,95
+report6_qc,27397,27397,27390,2801,91
+report6_selected,4477,4477,4477,2715,91
+report8_all,4087,4087,4087,2600,10
+report8_pca4,286,286,286,284,0
+report8_pca5,298,298,298,297,0
+report8_pca8,298,298,298,295,0
+report8_pca11,189,189,189,189,0
+report8_scvi1,541,541,541,537,0
+report8_scvi3,225,225,225,225,0
+report8_scvi7,510,510,510,510,0
+report8_scvi8,327,327,327,324,0
+report9_pca5_scvi1,39,39,39,39,0
+report9_pca5_scvi7,128,128,128,128,0
+report9_pca5_scvi8,100,100,100,99,0

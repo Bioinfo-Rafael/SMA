@@ -1,0 +1,13 @@
+stage,panel,genes
+1,Microglia,P2ry12 Tmem119 Cx3cr1 Hexb Aif1 Sall1 Csf1r
+1,Identity,Hexb Fcrls Olfml3 Gpr34 P2ry13 Siglech Slc2a5 Csf1r
+1,Macrophage,Lyz2 Cd68 Adgre1 Itgam C1qa C1qb C1qc Apoe
+1,Peripheral,Ccr2 Ly6c2 Lyz2 S100a8 S100a9 Ms4a7 Fcgr1 Mrc1 Lyve1 Pf4 Cd163
+2,Homeostatic,P2ry12 Tmem119 Cx3cr1 Sall1
+2,DAM,Apoe Trem2 Tyrobp Gpnmb Lpl Cst7 Cd68
+2,DAM_extended,Spp1 Axl Itgax Clec7a Cd9 Lgals3
+2,Complement,C1qa C1qb C1qc C3ar1 C5ar1
+2,Followup,Dusp1 Lgals1
+2,Inflammation,Cxcl2 Il1b Cd14 Nlrp3 Ccl3 Ccl4 Tnf
+2,Proliferation,Mki67 Top2a Cdk1 Birc5 Stmn1
+2,Dissociation,Fos Jun Hspa1a Dusp1 Ccl3 Ccl4

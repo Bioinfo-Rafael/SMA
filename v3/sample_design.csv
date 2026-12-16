@@ -1,0 +1,68 @@
+source_accession,sample,gsm,model,genotype,treatment,age,sex,unit
+GSE167198,GSM5098907,GSM5098907,SOD1,WT,vehicle,3.5mo,M,mouse
+GSE167198,GSM5098908,GSM5098908,SOD1,WT,vehicle,3.5mo,M,mouse
+GSE167198,GSM5098909,GSM5098909,SOD1,SOD1-G93A,vehicle,3.5mo,M,mouse
+GSE167198,GSM5098910,GSM5098910,SOD1,SOD1-G93A,vehicle,3.5mo,M,mouse
+GSE167198,GSM5098911,GSM5098911,SOD1,SOD1-G93A,Nec-1s,3.5mo,M,mouse
+GSE167198,GSM5098912,GSM5098912,SOD1,SOD1-G93A,Nec-1s,3.5mo,M,mouse
+GSE167327,Optn Fl-Veh 1,GSM5101954,Optn,Optn Floxed,Vehicle,3.5mo,M,indexed_mouse
+GSE167327,Optn Fl-Veh 2,GSM5101954,Optn,Optn Floxed,Vehicle,3.5mo,M,indexed_mouse
+GSE167327,Optn KO-Veh 1,GSM5101954,Optn,Optn Knockout,Vehicle,3.5mo,M,indexed_mouse
+GSE167327,Optn KO-Veh 2,GSM5101954,Optn,Optn Knockout,Vehicle,3.5mo,M,indexed_mouse
+GSE167327,Optn KO-Nec 1,GSM5101954,Optn,Optn Knockout,Necrostatin-1s,3.5mo,M,indexed_mouse
+GSE167327,Optn KO-Nec 2,GSM5101954,Optn,Optn Knockout,Necrostatin-1s,3.5mo,M,indexed_mouse
+GSE167331,GSE167331,,Optn,Optn KO,untreated,3.5mo,M,unassigned_2_mice
+GSE173524,F1318,GSM5269263,SOD1,WT,unspecified,P90,F,hashed_mouse
+GSE173524,F1319,GSM5269264,SOD1,WT,unspecified,P90,F,hashed_mouse
+GSE173524,F1552,GSM5269263,SOD1,WT,unspecified,P90,M,hashed_mouse
+GSE173524,F1553,GSM5269263,SOD1,SOD1-G93A,unspecified,P90,M,hashed_mouse
+GSE173524,F1554,GSM5269264,SOD1,WT,unspecified,P90,M,hashed_mouse
+GSE173524,F1555,GSM5269264,SOD1,SOD1-G93A,unspecified,P90,M,hashed_mouse
+GSE173524,F1556,GSM5269265,SOD1,WT,unspecified,P90,F,hashed_mouse
+GSE173524,F1558,GSM5269263,SOD1,SOD1-G93A,unspecified,P90,F,hashed_mouse
+GSE173524,F1559,GSM5269264,SOD1,SOD1-G93A,unspecified,P90,F,hashed_mouse
+GSE173524,F1560,GSM5269265,SOD1,SOD1-G93A,unspecified,P90,F,hashed_mouse
+GSE173524,F1561,GSM5269265,SOD1,SOD1-G93A,unspecified,P90,M,hashed_mouse
+GSE173524,F1563,GSM5269265,SOD1,WT,unspecified,P90,M,hashed_mouse
+GSE178693,WT1,GSM5396155,SOD1,WT,unspecified,P100,F,mouse
+GSE178693,WT2,GSM5396156,SOD1,WT,unspecified,P100,F,mouse
+GSE178693,Mutant1,GSM5396157,SOD1,SOD1-G93A,unspecified,P100,F,mouse
+GSE178693,Mutant2,GSM5396158,SOD1,SOD1-G93A,unspecified,P100,F,mouse
+GSE206330,1M_CTRL,GSM6251277,SOD1,WT,unspecified,1mo,F+M,pool4
+GSE206330,1M_SOD1,GSM6251278,SOD1,SOD1-G93A,unspecified,1mo,F+M,pool4
+GSE206330,2M_CTRL,GSM6251279,SOD1,WT,unspecified,2mo,F+M,pool4
+GSE206330,2M_SOD1,GSM6251280,SOD1,SOD1-G93A,unspecified,2mo,F+M,pool4
+GSE206330,3M_CTRL,GSM6251281,SOD1,WT,unspecified,3mo,F+M,pool4
+GSE206330,3M_SOD1,GSM6251282,SOD1,SOD1-G93A,unspecified,3mo,F+M,pool4
+GSE206330,4M_CTRL,GSM6251283,SOD1,WT,unspecified,4mo,F+M,pool4
+GSE206330,4M_SOD1,GSM6251284,SOD1,SOD1-G93A,unspecified,4mo,F+M,pool4
+GSE208629,SMA,GSM6355861,SMA,mSmn-/- hSMN2(2tg/0),unspecified,P4,unspecified,pool3
+GSE208629,Con,GSM6355862,SMA,mSmn+/- hSMN2(2tg/0),unspecified,P4,unspecified,pool3
+GSE219201,WT_1,GSM6777767,SOD1,SOD1-G93A PHD1+/+,unspecified,P110,unassigned,replicate
+GSE219201,WT_2,GSM6777768,SOD1,SOD1-G93A PHD1+/+,unspecified,P110,unassigned,replicate
+GSE219201,WT_3,GSM6777769,SOD1,SOD1-G93A PHD1+/+,unspecified,P110,unassigned,replicate
+GSE219201,Phd1-KO_1,GSM6777770,SOD1,SOD1-G93A PHD1-/-,unspecified,P110,unassigned,replicate
+GSE219201,Phd1-KO_2,GSM6777771,SOD1,SOD1-G93A PHD1-/-,unspecified,P110,unassigned,replicate
+GSE219201,Phd1-KO_3,GSM6777772,SOD1,SOD1-G93A PHD1-/-,unspecified,P110,unassigned,replicate
+GSE242939,CON,GSM7775330,SOD1,SOD1-G93A,vehicle,16wk,unspecified,pool4
+GSE242939,PF,GSM7775331,SOD1,SOD1-G93A,PF-04457845,16wk,unspecified,pool4
+GSE287569,SOD1_s1,GSM8748142,SOD1,WT,unspecified,P120,unassigned,sample
+GSE287569,SOD1_s2,GSM8748143,SOD1,WT,unspecified,P120,unassigned,sample
+GSE287569,SOD1_s3,GSM8748144,SOD1,SOD1-G93A,vehicle,P120,F,sample
+GSE287569,SOD1_s4,GSM8748145,SOD1,SOD1-G93A,vehicle,P120,F,sample
+GSE287569,SOD1_s5,GSM8748146,SOD1,SOD1-G93A,RIPK1i,P120,F,sample
+GSE287569,SOD1_s6,GSM8748147,SOD1,SOD1-G93A,RIPK1i,P120,F,sample
+GSE287569,SOD1_s7,GSM8748148,SOD1,WT,unspecified,P120,unassigned,sample
+GSE287569,SOD1_s8,GSM8748149,SOD1,WT,unspecified,P120,unassigned,sample
+GSE287569,SOD1_s9,GSM8748150,SOD1,SOD1-G93A,vehicle,P120,F,sample
+GSE287569,SOD1_s10,GSM8748151,SOD1,SOD1-G93A,vehicle,P120,F,sample
+GSE287569,SOD1_s11,GSM8748152,SOD1,SOD1-G93A,RIPK1i,P120,F,sample
+GSE287569,SOD1_s12,GSM8748153,SOD1,SOD1-G93A,RIPK1i,P120,F,sample
+GSE295514,GEX_S1_ALS-FC1,,TDP43,single transgenic,3wk off DOX,11wk,F_from_label,library
+GSE295514,GEX_S2_ALS-MC1,,TDP43,single transgenic,3wk off DOX,11wk,M_from_label,library
+GSE295514,GEX_S3_ALS-F1,,TDP43,rNLS8,3wk off DOX,11wk,F_from_label,library
+GSE295514,GEX_S4_ALS-M1,,TDP43,rNLS8,3wk off DOX,11wk,M_from_label,library
+GSE295514,GEX_S5_ALS-FC2,,TDP43,single transgenic,3wk off DOX,11wk,F_from_label,library
+GSE295514,GEX_S6_ALS-MC2,,TDP43,single transgenic,3wk off DOX,11wk,M_from_label,library
+GSE295514,GEX_S7_ALS-F2,,TDP43,rNLS8,3wk off DOX,11wk,F_from_label,library
+GSE295514,GEX_S8_ALS-M2,,TDP43,rNLS8,3wk off DOX,11wk,M_from_label,library

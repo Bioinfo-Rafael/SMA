@@ -1,0 +1,2 @@
+columns,gene_rows,distinct_symbols,integer_nonnegative,matched_metadata,matched_final,columns_outside_metadata
+39417,46983,46983,True,21580,21575,17837
