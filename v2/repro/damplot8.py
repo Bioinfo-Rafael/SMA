@@ -6,7 +6,7 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from dam8 import O, genes
+from dam8 import O, genes, normalise
 from matplotlib.colors import LinearSegmentedColormap
 
 src = pd.read_csv(O / "genes.csv")
@@ -28,6 +28,94 @@ mpl.rcParams.update(
     }
 )
 rows = []
+
+
+def tracks(method, title, ids, sizes, means, pct):
+    """Keep one or more whole pixels per cell, including isolated detections."""
+    df = pd.read_csv(O / "counts.csv.gz", index_col="uid")
+    df = df[df.study.eq("GSE208629") & df[method].notna()].sort_index()
+    assert df.index.is_unique and len(df) == sizes.sum()
+    y = normalise(df)[genes]
+    assert y.min().min() >= 0 and y.max().max() <= 7
+    rng = np.random.default_rng(0)
+    # Widen small clusters so the header and individual cells stay legible.
+    repeats = np.ceil(220 / sizes).astype(int)
+    widths = sizes * repeats
+    gap = 16
+    left = 335
+    width = int(left + widths.sum() + gap * len(ids) + 340)
+    step = 165
+    height = 350 + step * len(genes) + 135
+    f = plt.figure(figsize=(width / 240, height / 240), dpi=240)
+
+    def label(x, ypos, text, size=12, align="center", color=ink, weight="normal"):
+        f.text(
+            x / width,
+            1 - ypos / height,
+            text,
+            size=size,
+            ha=align,
+            va="center",
+            color=color,
+            weight=weight,
+        )
+
+    label(
+        54,
+        65,
+        f"{title}    /    Single-cell expression    •    {len(df):,} cells",
+        21,
+        "left",
+        weight="bold",
+    )
+    label(
+        54,
+        151,
+        "All tracks share a 0–7 scale in log1p counts per 10,000 UMIs. Cells keep the same position across genes within each cluster.",
+        12,
+        "left",
+    )
+    label(left - 40, 237, "Cluster", 12, "right", weight="bold")
+    label(left - 40, 298, "Cells", 11, "right")
+    label(width - 164, 237, "Detected", 12, weight="bold")
+    label(width - 164, 298, "Cells", 11)
+    for k, g in enumerate(genes):
+        mid = 350 + (k + 0.5) * step
+        label(left - 40, mid, g, 13, "right", weight="bold")
+        label(width - 164, mid, f"{y[g].gt(0).sum():,}", 12)
+    x = left
+    for i, cl in enumerate(ids):
+        part = y.loc[df[method].eq(int(cl))].to_numpy()
+        assert len(part) == sizes[i]
+        np.testing.assert_allclose(part.mean(0), means[i], atol=1e-7)
+        np.testing.assert_allclose((part > 0).mean(0) * 100, pct[i], atol=1e-6)
+        values = np.repeat(rng.permutation(part, axis=0).T, repeats[i], axis=1)
+        color = np.array(mpl.colormaps["tab20"]((int(cl) * 7) % 20)[:3])
+        if color.mean() > 0.6:
+            color *= 0.78
+        w = int(widths[i])
+        label(x + w / 2, 237, cl, 14, weight="bold")
+        label(x + w / 2, 298, f"{sizes[i]:,}", 11)
+        block = np.full((len(genes) * step, w, 3), 255, dtype=np.uint8)
+        for k, row in enumerate(values):
+            track = block[k * step : (k + 1) * step]
+            h = step - 18
+            track[8 : 8 + h] = [245, 248, 250]
+            track[8 : 8 + h][np.arange(h, 0, -1)[:, None] <= np.rint(row * h / 7)] = (
+                np.rint(color * 255).astype(np.uint8)
+            )
+            track[8 + h : 10 + h] = [197, 210, 219]
+        f.figimage(block, xo=x, yo=135, origin="upper")
+        x += w + gap
+    label(
+        54,
+        height - 65,
+        "Cell order is randomized within clusters (seed 0). Small clusters are widened for readability. Cell counts appear below cluster IDs.",
+        11,
+        "left",
+    )
+    f.savefig(O / f"{method}_tracks.png", dpi=240)
+    plt.close(f)
 
 
 def panel(tag, method, title):
@@ -52,6 +140,7 @@ def panel(tag, method, title):
     sizes = j.loc[ids, "n"].to_numpy()
     assert sizes.sum() == (4087 if tag == "current" else 3006)
     assert np.isfinite(diffs).all()
+    tracks(method, title, ids, sizes, a, b)
     heights = len(ids)
     f = plt.figure(figsize=(15.5, heights * 0.50 + 3.25))
     h = f.get_figheight()

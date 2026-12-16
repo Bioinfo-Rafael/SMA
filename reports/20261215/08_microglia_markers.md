@@ -313,17 +313,22 @@ bash v2/repro/run8.sh counts
 初回18・41を除いた4,087細胞について、SMA由来と対照由来の細胞をまとめてクラスタごとに集計した。6月の旧分類ではGSE208629の3,006細胞を使った。
 
 - **ドットプロット**　1行が1クラスタ。点の面積は1 UMI以上の検出率、色は遺伝子ごとに最大のクラスタ平均を1とした相対発現量を示す。右端のHitsは8.3節の3条件を満たす細胞数とクラスタ内の割合。
+- **トラックプロット**　縦線1本が1細胞を表し、高さは発現量を示す。13遺伝子で縦軸を0〜7に統一し、同じ横位置に同じ細胞を置いた。色はクラスタを示す。クラスタ内では細胞を無作為に並べた（seed 0）。小さいクラスタは横幅を広げたため、細胞数は上部の数字で確認する。右端は各遺伝子を検出した細胞の総数。
 - **発現差**　各クラスタの平均から、そのクラスタを除いた全細胞の平均を引いた。赤はクラスタの方が高く、青は低い。発現量には細胞ごとに1万UMI換算してlog1p変換した値を使った。
 
-| 分類 | 発現量・検出率 | 各クラスタと残り全細胞の発現差 |
-|---|---|---|
-| scVI 全13クラスタ | [ドットプロット](../../v2/repro/tables/eight/dam/scvi_dot.png) | [発現差](../../v2/repro/tables/eight/dam/scvi_vs_rest.png) |
-| PCA 全12クラスタ | [ドットプロット](../../v2/repro/tables/eight/dam/pca_dot.png) | [発現差](../../v2/repro/tables/eight/dam/pca_vs_rest.png) |
-| 6月の旧分類 全7クラスタ | [ドットプロット](../../v2/repro/tables/eight/dam/old_dot.png) | [発現差](../../v2/repro/tables/eight/dam/old_vs_rest.png) |
+| 分類 | 発現量・検出率 | 細胞ごとの発現量 | 各クラスタと残り全細胞の発現差 |
+|---|---|---|---|
+| scVI 全13クラスタ | [ドットプロット](../../v2/repro/tables/eight/dam/scvi_dot.png) | [トラックプロット](../../v2/repro/tables/eight/dam/scvi_tracks.png) | [発現差](../../v2/repro/tables/eight/dam/scvi_vs_rest.png) |
+| PCA 全12クラスタ | [ドットプロット](../../v2/repro/tables/eight/dam/pca_dot.png) | [トラックプロット](../../v2/repro/tables/eight/dam/pca_tracks.png) | [発現差](../../v2/repro/tables/eight/dam/pca_vs_rest.png) |
+| 6月の旧分類 全7クラスタ | [ドットプロット](../../v2/repro/tables/eight/dam/old_dot.png) | [トラックプロット](../../v2/repro/tables/eight/dam/old_tracks.png) | [発現差](../../v2/repro/tables/eight/dam/old_vs_rest.png) |
 
 **scVI 8ではDAM・補体関連の9遺伝子すべてで平均発現が最も高かった。** Apoe、Tyrobp、Trem2、Gpnmb、Cst7、Lpl、C1qa、C1qb、C1qcのうち、Gpnmbの検出は2/327細胞に限られた。PCA 4でもGpnmb、Cst7、Lplの平均が全12クラスタ中で最大だった。両者は170細胞を共有し、群内割合比はscVI 8で0.79倍、PCA 4で1.05倍だった。
 
+![scVIの全4,087細胞における13遺伝子のトラックプロット](../../v2/repro/tables/eight/dam/scvi_tracks.png)
+
 ![scVIの13クラスタと各クラスタを除いた全細胞の発現差](../../v2/repro/tables/eight/dam/scvi_vs_rest.png)
+
+![PCAの全4,087細胞における13遺伝子のトラックプロット](../../v2/repro/tables/eight/dam/pca_tracks.png)
 
 ![PCAの12クラスタと各クラスタを除いた全細胞の発現差](../../v2/repro/tables/eight/dam/pca_vs_rest.png)
 
@@ -388,6 +393,8 @@ ApoeとTyrobpがともに上位25%の320細胞でTrem2の平均は2.455だった
 | その他（2,910） | 4.698 | 3.377 | 2.232 | 2.478 | 0.906 | 2.308 | 0.729 |
 
 旧Cluster 7ではTrem2も恒常性4遺伝子も低かった。Tyrobpは95/96細胞で検出したものの、平均発現は他の候補より低かった。Mrc1・Lyve1・Pf4の同時検出は76/96細胞で、その他の22/2,910細胞より多かった。旧集団を解釈する際には境界関連マクロファージの可能性を先に評価する。GpnmbとCst7は旧Cluster 7でともに0/96細胞だった。
+
+![6月の旧分類での3,006細胞のトラックプロット](../../v2/repro/tables/eight/dam/old_tracks.png)
 
 ### 8.5　次に確認する値と再実行
 
